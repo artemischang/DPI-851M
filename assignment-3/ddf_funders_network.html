@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>[hidden]{display:none!important}body{margin:0;font-size:14px}img{max-width:100%}</style>
+<title>DDF Funder Network</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one quiet column, controls on top, network full width, notes below. */
+:root{--bg:#fbfbfa;--fg:#1c1c1a;--fg2:#5b5b57;--fg3:#85857f;--line:#c9c9c3;--ctl:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ececea;--fg2:#a9a9a3;--fg3:#7d7d77;--line:#4a4a46;--ctl:#222221;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ececea;--fg2:#a9a9a3;--fg3:#7d7d77;--line:#4a4a46;--ctl:#222221;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+h1{font-size:44px;line-height:1.1;font-weight:600;margin:0;text-align:center;text-wrap:balance}
+.sub{font-size:13px;color:var(--fg2);margin:0;line-height:1.5}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.ctl label{font-size:13px;color:var(--fg2);display:flex;align-items:center;gap:8px}
+select{font:inherit;font-size:13px;background:var(--ctl);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+button{font:inherit;font-size:13px;background:var(--ctl);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 12px;cursor:pointer;min-width:76px}
+#yrout{font-weight:500;color:var(--fg);min-width:34px;font-variant-numeric:tabular-nums}
+#legend,#key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:13px;color:var(--fg2);border-top:1px solid var(--line);padding-top:12px}
+#legend{border-top:0;padding-top:0}
+#key .it{display:inline-flex;align-items:center;gap:7px}
+#key .hd{color:var(--fg3);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+#key svg{color:var(--fg3);flex:none}
+summary{font-size:14px;font-weight:600;cursor:pointer;margin-bottom:8px}
+#bigyr{position:absolute;top:0;left:0;font:400 50px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--line);pointer-events:none;font-variant-numeric:tabular-nums}
+.stage{display:flex;gap:16px;align-items:flex-start}
+.chart{position:relative;flex:1;min-width:0}
+.tr{position:absolute;top:0;right:0;display:flex;gap:6px}
+.chip{min-width:0;padding:3px 10px;font-size:12px;background:transparent;color:var(--fg2);border-radius:999px}
+.zc{top:32px;align-items:center}
+#zv{font-size:12px;color:var(--fg3);min-width:34px;text-align:center}
+.chip:hover,.chip.on{color:var(--fg);border-color:var(--fg2)}
+#panel{width:280px;flex:none;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;max-height:560px;overflow:auto;padding:10px 12px;font-size:13px}
+#panel h3{font-size:16px;font-weight:600;margin:12px 0 4px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ttl{font-weight:600}
+.back,.x{min-width:0;border:0;background:none;padding:2px 0;color:var(--fg2);font-size:13px}
+.x{font-size:18px;line-height:1;padding:0 4px}
+.back:hover,.x:hover{color:var(--fg)}
+.row{display:flex;align-items:center;gap:8px;width:100%;min-width:0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 2px}
+.row:hover{background:var(--ctl)}
+.row .nm{flex:1;min-width:0}
+.row .sm,.meta,.sub2{color:var(--fg3);font-size:12px}
+.row .sm{flex:none}
+.dts{display:inline-flex;gap:2px;flex:none}
+.dt{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.sec{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--fg3);margin:14px 0 2px}
+.sub2{margin:8px 0 2px}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mrow a{color:var(--fg2);white-space:nowrap}
+.mrow a:hover{color:var(--fg)}
+.cnt{margin:12px 0 2px;font-size:13px}
+.cnt b{font-weight:700}
+@media (max-width:760px){.stage{flex-direction:column;align-items:stretch}.chart{flex:none;width:100%}#panel{width:100%;max-height:340px}}
+#net{display:block;max-height:76vh;width:100%;touch-action:none}
+#count{font-size:13px;color:var(--fg2);margin:0}
+#info{font-size:13px;color:var(--fg2);margin:0;min-height:40px;line-height:1.5}
+.note{font-size:12px;color:var(--fg3);margin:0;line-height:1.5}
+.note a{color:var(--fg2)}
+:focus-visible{outline:2px solid var(--fg2);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>DDF Funders Network</h1>
+<div class="ctl">
+<label for="area">DDF program
+<select id="area"><option value="all">All</option><option>Arts</option><option>Environment</option><option>Medical Research</option><option>Child Well-being</option><option>Cross-cutting</option></select></label>
+<button id="play" type="button" aria-label="Play timeline from 1999 to 2026">▶ Play</button>
+<label for="yr" style="flex:1;min-width:220px">Launched by
+<input type="range" id="yr" min="1999" max="2026" value="2026" step="1" style="flex:1"><span id="yrout">2026</span></label>
+</div>
+<div class="stage"><div class="chart"><div class="tr"><button class="chip" id="bf" type="button">funders</button><button class="chip" id="bp" type="button">programs</button></div><div class="tr zc"><button class="chip" id="zo" type="button" aria-label="Zoom out">−</button><span id="zv">100%</span><button class="chip" id="zi" type="button" aria-label="Zoom in">+</button><button class="chip" id="zr" type="button">Reset</button></div><div id="bigyr" hidden aria-hidden="true">2026</div>
+<svg id="net" viewBox="0 0 680 500" role="img" aria-label="Network of funders colored by DDF program"></svg></div>
+<aside id="panel" hidden aria-label="Details"></aside></div>
+<div id="key"></div>
+<div id="legend"></div>
+<p id="info">Hover a funder to see its endowment and shared programs. Drag to rearrange.</p>
+<details><summary>About this data</summary>
+<p class="note">Color: DDF national program (funders in several programs are split into wedges). Dot area: endowment as of Dec 31, 2024, from Wikipedia's list of wealthiest charitable foundations; Doris Duke is its own "over $2 billion" statement, undated. Dashed outline: no figure found. Dark lines connect to Doris Duke, light lines connect other co-funders, and thickness is the combined size of shared programs (unpublished sizes count as zero). Program names follow dorisduke.org where it names them; Humanity AI and several others are not named on DDF's site, and "Cross-cutting" is a label added here. Compiled November 2026.</p>
+<p class="note">Sources: <a href="https://www.dorisduke.org/">dorisduke.org</a>, funder announcements, <a href="https://en.wikipedia.org/wiki/List_of_wealthiest_charitable_foundations">Wikipedia</a>.</p>
+</details>
+</main>
+<script>
+var COL={"Arts":"#7F77DD","Environment":"#1D9E75","Medical Research":"#D85A30","Child Well-being":"#378ADD","Cross-cutting":"#888780"};
+var EN={DDF:2,Ford:13.7,Hewlett:13.3,Moore:9.5,Packard:6.3,Mellon:6.2,MacArthur:6.0,Carnegie:4.1,Bloomberg:4.2,"Duke Endowment":3.4};
+var P=[
+{n:"Humanity AI",a:"Cross-cutting",y:2025,s:500,f:["DDF","Ford","Lumina","Kapor","MacArthur","Mellon","Mozilla","Omidyar","Packard","Siegel"]},
+{n:"Artists Make Technology",a:"Arts",y:2026,s:6.5,f:["DDF","Mozilla","Hewlett","Ford","MacArthur","Omidyar"]},
+{n:"Artist Relief",a:"Arts",y:2020,s:25,f:["DDF","Mellon","Ford","Warhol Fdn","Rauschenberg","Joan Mitchell","Gottlieb","7|G"]},
+{n:"NYC COVID-19 Response & Impact Fund",l:"NYC COVID-19 Fund",a:"Arts",y:2020,s:110,f:["DDF","Bloomberg","Carnegie","Ford","Mellon","Robin Hood","Rockefeller Bros","Wells Fargo","Revson","UJA-Federation","Tisch"]},
+{n:"Mosaic Network and Fund",a:"Arts",y:2018,s:0,f:["DDF","Bloomberg","Ford","Mellon","Surdna","Tisch"]},
+{n:"National Dance Project",a:"Arts",y:1999,s:0,f:["DDF","Mellon","Aliad Fund"]},
+{n:"NPN Creation & Development Fund",a:"Arts",y:2017,s:0,f:["DDF","Mellon"]},
+{n:"Tribal Nations Conservation Pledge and Funding Collaborative",l:"Tribal Nations Conservation Pledge",a:"Environment",y:2022,s:102.5,f:["DDF","Alaska Conservation","Christensen","Decolonizing Wealth","Moore","Hewlett","Packard","Walton"]},
+{n:"Conservation Loan Collaborative",a:"Environment",y:2024,s:0,f:["DDF","EJK"]},
+{n:"Pathways for Health Research Collective",a:"Medical Research",y:2024,s:0,f:["DDF","Amer. Cancer Soc.","Amer. Heart Assn.","Burroughs Wellcome","Dana","Donaghue","Prebys","Robertson","Komen"]},
+{n:"COVID-19 Fund to Retain Clinical Scientists",l:"Retain Clinical Scientists",a:"Medical Research",y:2021,s:11,f:["DDF","Amer. Heart Assn.","Burroughs Wellcome","Templeton","Rita Allen","Walder"]},
+{n:"Institutional Challenge Grant",a:"Medical Research",y:2020,s:2.6,f:["DDF","W.T. Grant","Spencer","Bezos Family","Casey"]},
+{n:"Opportunities for Prevention & Transformation (Opt-in for Families)",l:"Opt-in for Families",a:"Child Well-being",y:2024,s:33,f:["DDF","Duke Endowment","Aviv"]}];
+var nm={DDF:"Doris Duke"},idx={},N=[],i,j,k;
+P.forEach(function(p){p.f.forEach(function(f){if(!(f in idx)){idx[f]=N.length;N.push({id:f,label:nm[f]||f,e:EN[f]||0,x:340+Math.cos(N.length*2.4)*180,y:250+Math.sin(N.length*2.4)*140,vx:0,vy:0,on:false})}});p.m=p.f.filter(function(f){return f!=="DDF"}).map(function(f){return idx[f]})});
+var lg=document.getElementById("legend");Object.keys(COL).forEach(function(a){var s=document.createElement("span");s.style.cssText="display:inline-flex;align-items:center;gap:5px";s.innerHTML='<i style="width:10px;height:10px;border-radius:50%;background:'+COL[a]+';display:inline-block"></i>'+a;lg.appendChild(s)});
+(function(){function ew(w){return 0.5+Math.log10(1+w)/2.9*3.4}function nr(e){return 4+3.8*Math.sqrt(e)}
+function ln(w,d){return '<svg width="30" height="10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="currentColor" stroke-width="'+(d?1:ew(w).toFixed(2))+'"'+(d?' stroke-dasharray="3 3"':'')+'/></svg>'}
+function dt(e,d){var r=nr(e),s=Math.ceil(r*2+4);return '<svg width="'+s+'" height="'+s+'" aria-hidden="true"><circle cx="'+s/2+'" cy="'+s/2+'" r="'+r.toFixed(1)+'" '+(d?'fill="none" stroke="currentColor" stroke-dasharray="2 2"':'fill="currentColor"')+'/></svg>'}
+function it(g,t){return '<span class="it">'+g+t+'</span>'}
+document.getElementById("key").innerHTML='<span class="hd">Line: program size</span>'+it(ln(3),'$3M')+it(ln(30),'$30M')+it(ln(300),'$300M')+it(ln(0,1),'amount not found')+'<span class="hd">Dot: endowment</span>'+it(dt(0.1),'$100M')+it(dt(1),'$1B')+it(dt(10),'$10B')+it(dt(0,1),'dashed = endowment not found')})();
+var ns="http://www.w3.org/2000/svg",svg=document.getElementById("net"),info=document.getElementById("info"),cnt=document.getElementById("count");
+var IDLE="Hover or click a funder to see its endowment and shared programs. Click anywhere to deselect. Drag to rearrange.";
+function mk(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+var gl=mk("g",{}),gp=mk("g",{}),gn=mk("g",{});svg.appendChild(gl);svg.appendChild(gp);svg.appendChild(gn);
+var sel=-1,selP=null,area="all",yr=2026,VP=[],L=[],drag=-1,alpha=1,run=false;
+function vis(p){return(area==="all"||p.a===area)&&p.y<=yr}
+function rad(n){return n.e?4+3.8*Math.sqrt(n.e):4}
+N.forEach(function(n,q){n.progs=P.filter(function(p){return p.f.indexOf(n.id)>=0});n.r=rad(n);n.g=mk("g",{style:"cursor:grab"});
+n.sh=mk("g",{});n.o=mk("circle",{r:n.r,fill:"none",style:"stroke:var(--fg2);stroke-width:1"+(n.e?"":";stroke-dasharray:2 2")});
+n.t=mk("text",{"font-size":11,"text-anchor":"middle",dy:-n.r-4,style:"fill:var(--fg);pointer-events:none;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round"});n.t.textContent=n.label;
+n.g.appendChild(n.sh);n.g.appendChild(n.o);n.g.appendChild(n.t);gn.appendChild(n.g);
+n.g.addEventListener("mouseenter",function(){hi(q)});n.g.addEventListener("mouseleave",function(){restore()});
+n.g.addEventListener("click",function(ev){ev.stopPropagation();pickFunder(q)});
+n.g.addEventListener("pointerdown",function(ev){drag=q;n.g.setPointerCapture(ev.pointerId);alpha=0.6;loop()})});
+function paint(n,q){n.sh.innerHTML="";if(q===0){n.sh.appendChild(mk("circle",{r:n.r,style:"fill:var(--fg)"}));return}
+var as=[];n.progs.filter(vis).forEach(function(p){if(as.indexOf(p.a)<0)as.push(p.a)});if(!as.length)as=["Cross-cutting"];
+if(as.length===1){n.sh.appendChild(mk("circle",{r:n.r,fill:COL[as[0]]}));return}
+as.forEach(function(a,i){var a0=-Math.PI/2+i*2*Math.PI/as.length,a1=-Math.PI/2+(i+1)*2*Math.PI/as.length,r=n.r;
+n.sh.appendChild(mk("path",{d:"M0,0 L"+(r*Math.cos(a0)).toFixed(2)+","+(r*Math.sin(a0)).toFixed(2)+" A"+r+","+r+" 0 0 1 "+(r*Math.cos(a1)).toFixed(2)+","+(r*Math.sin(a1)).toFixed(2)+" Z",fill:COL[a]}))})}
+function rebuild(){gl.innerHTML="";gp.innerHTML="";VP=P.filter(vis);var E={};N.forEach(function(n){n.on=false});
+VP.forEach(function(p){p.f.forEach(function(f){N[idx[f]].on=true});
+for(i=0;i<p.f.length;i++)for(j=i+1;j<p.f.length;j++){var a=idx[p.f[i]],b=idx[p.f[j]],key=a<b?a+"-"+b:b+"-"+a;if(!E[key])E[key]={a:a,b:b,w:0};E[key].w+=p.s}
+if(false){p.t=mk("text",{"font-size":12,"text-anchor":"middle",style:"fill:"+COL[p.a]+";pointer-events:none;font-style:italic;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round"});p.t.textContent=p.l||p.n;gp.appendChild(p.t)}else p.t=null});
+L=Object.keys(E).map(function(k){var e=E[k];e.d=e.a===0||e.b===0;e.width=(0.5+Math.log10(1+e.w)/2.9*3.4)*(e.d?1:0.6);e.el=mk("line",{"stroke-width":e.width.toFixed(2),style:"stroke:"+(e.d?"var(--fg2)":"var(--line)")+";stroke-opacity:"+(e.d?0.5:0.6)+(e.w?"":";stroke-dasharray:3 3")});gl.appendChild(e.el);return e});
+N.forEach(function(n,q){n.g.style.display=n.on?"":"none";paint(n,q)});
+updCounts();
+info.textContent=IDLE}
+function cen(p){var x=0,y=0;p.m.forEach(function(q){x+=N[q].x;y+=N[q].y});return{x:x/p.m.length,y:y/p.m.length}}
+function step(){var i,j,a,b,dx,dy,d2,d,f,A=N.filter(function(n){return n.on});
+for(i=0;i<A.length;i++)for(j=i+1;j<A.length;j++){a=A[i];b=A[j];dx=b.x-a.x;dy=b.y-a.y;d2=dx*dx+dy*dy+25;f=(2200+60*(a.r+b.r))/d2*alpha;d=Math.sqrt(d2);a.vx-=dx/d*f;a.vy-=dy/d*f;b.vx+=dx/d*f;b.vy+=dy/d*f}
+L.forEach(function(e){a=N[e.a];b=N[e.b];dx=b.x-a.x;dy=b.y-a.y;d=Math.sqrt(dx*dx+dy*dy)+0.01;var len=e.d?150:55+(a.r+b.r)*0.5,st=e.d?0.004:0.02;f=(d-len)*st*alpha;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f});
+VP.forEach(function(p){if(!p.m.length)return;var c=cen(p);p.m.forEach(function(q){N[q].vx+=(c.x-N[q].x)*0.03*alpha;N[q].vy+=(c.y-N[q].y)*0.03*alpha})});
+A.forEach(function(n){var q=N.indexOf(n);n.vx+=(340-n.x)*0.003*alpha;n.vy+=(250-n.y)*0.003*alpha;if(q===drag){n.vx=0;n.vy=0}else{n.x+=n.vx;n.y+=n.vy}n.vx*=0.8;n.vy*=0.8;n.x=Math.max(50,Math.min(630,n.x));n.y=Math.max(30,Math.min(475,n.y))})}
+function draw(){L.forEach(function(e){var a=N[e.a],b=N[e.b];e.el.setAttribute("x1",a.x);e.el.setAttribute("y1",a.y);e.el.setAttribute("x2",b.x);e.el.setAttribute("y2",b.y)});
+VP.forEach(function(p){if(p.t){var c=cen(p),dx=c.x-N[0].x,dy=c.y-N[0].y,m=Math.sqrt(dx*dx+dy*dy);if(m<1){dx=0;dy=-1;m=1}dx/=m;dy/=m;var far=0;p.m.forEach(function(q){var v=(N[q].x-c.x)*dx+(N[q].y-c.y)*dy+N[q].r+24;if(v>far)far=v});var hw=(p.l||p.n).length*3.3+8,lx=Math.max(cx-340/z+hw,Math.min(cx+340/z-hw,c.x+dx*(far+16))),ly=Math.max(cy-250/z+16,Math.min(cy+250/z-10,c.y+dy*(far+16)));p.t.setAttribute("x",lx.toFixed(1));p.t.setAttribute("y",(ly+4).toFixed(1))}});
+N.forEach(function(n){n.g.setAttribute("transform","translate("+n.x.toFixed(1)+","+n.y.toFixed(1)+")")})}
+function loop(){if(run)return;run=true;(function f(){step();draw();alpha*=0.99;if(alpha>0.02||drag>=0)requestAnimationFrame(f);else run=false})()}
+function hi(q){var nb={};if(q>=0){nb[q]=1;L.forEach(function(e){if(e.a===q)nb[e.b]=1;if(e.b===q)nb[e.a]=1})}
+N.forEach(function(n,i){n.g.style.opacity=q<0||nb[i]?1:0.18});L.forEach(function(e){e.el.style.opacity=q<0?"":(e.a===q||e.b===q?1:0.08)});
+if(q<0){info.textContent=IDLE;return}
+var n=N[q];info.textContent=n.label+" ("+(n.e?(q===0?"over ":"")+"$"+n.e+"B endowment":"endowment not found")+"): "+n.progs.filter(vis).map(function(p){return p.n+" ["+p.a+", "+p.y+"]"}).join("; ")}
+function apply(){sel=-1;selP=null;rebuild();hi(-1);if(pv&&pv.v==="funder"&&N[pv.q].on){sel=pv.q;hi(sel)}else if(pv&&pv.v==="program"&&vis(P[pv.p])){selP=P[pv.p];hiProg(selP)}renderPanel();alpha=0.8;loop()}
+document.getElementById("area").addEventListener("change",function(e){area=e.target.value;apply();openList("programs")});
+document.getElementById("yr").addEventListener("input",function(e){yr=+e.target.value;document.getElementById("yrout").textContent=yr;apply()});
+document.addEventListener("click",clearSel);
+var WEB={DDF:"dorisduke.org",Ford:"fordfoundation.org",Lumina:"luminafoundation.org",Kapor:"kaporcenter.org",MacArthur:"macfound.org",Mellon:"mellon.org",Mozilla:"foundation.mozilla.org",Omidyar:"omidyar.com",Packard:"packard.org",Siegel:"siegelendowment.org",Hewlett:"hewlett.org","Warhol Fdn":"warholfoundation.org",Rauschenberg:"rauschenbergfoundation.org","Joan Mitchell":"joanmitchellfoundation.org",Gottlieb:"gottliebfoundation.org",Bloomberg:"bloomberg.org",Carnegie:"carnegie.org","Robin Hood":"robinhood.org","Rockefeller Bros":"rbf.org","Wells Fargo":"wellsfargo.com",Revson:"revsonfoundation.org","UJA-Federation":"ujafedny.org",Tisch:"thelmtif.org",Surdna:"surdna.org","Alaska Conservation":"alaskaconservation.org",Christensen:"christensenfund.org","Decolonizing Wealth":"decolonizingwealth.com",Moore:"moore.org",Walton:"waltonfamilyfoundation.org","Amer. Cancer Soc.":"cancer.org","Amer. Heart Assn.":"heart.org","Burroughs Wellcome":"bwfund.org",Dana:"dana.org",Donaghue:"donaghue.org",Prebys:"prebysfoundation.org",Robertson:"robertsonfoundation.org",Komen:"komen.org",Templeton:"templeton.org","Rita Allen":"ritaallen.org",Walder:"walderfoundation.org","W.T. Grant":"wtgrantfoundation.org",Spencer:"spencer.org","Bezos Family":"bezosfamilyfoundation.org",Casey:"aecf.org","Duke Endowment":"dukeendowment.org",Aviv:"avivfoundation.org"};
+var panel=document.getElementById("panel"),btnF=document.getElementById("bf"),btnP=document.getElementById("bp"),pv=null,lastKey="";
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function updCounts(){var nf=N.filter(function(n,i){return i>0&&n.on}).length;btnF.textContent=nf+(nf===1?" funder":" funders");btnP.textContent=VP.length+(VP.length===1?" program":" programs")}
+function fAreas(n){var as=[];n.progs.filter(vis).forEach(function(p){if(as.indexOf(p.a)<0)as.push(p.a)});return as}
+function dots(as){return as.map(function(a){return '<i class="dt" style="background:'+COL[a]+'"></i>'}).join("")}
+function fmtS(p){return p.s?(p.s>=1000?"$"+p.s/1000+"B":"$"+p.s+"M"):"amount not found"}
+function fRow(i){var n=N[i];return '<button class="row" data-a="f" data-i="'+i+'"><span class="dts">'+dots(fAreas(n))+'</span><span class="nm">'+esc(n.label)+'</span><span class="sm">'+(i?n.progs.filter(vis).length:"")+'</span></button>'}
+function pRow(i){var p=P[i];return '<button class="row" data-a="p" data-i="'+i+'"><span class="dts">'+dots([p.a])+'</span><span class="nm">'+esc(p.n)+'</span><span class="sm">'+p.y+'</span></button>'}
+function phead(back,label){return '<div class="ph">'+(back?'<button class="back" data-a="'+back+'">← '+label+'</button>':'<span class="ttl">'+label+'</span>')+'<button class="x" data-a="x" aria-label="Close panel">×</button></div>'}
+function visP(){return P.map(function(p,i){return i}).filter(function(i){return vis(P[i])})}
+function renderPanel(){var keep=panel.scrollTop;
+if(!pv){panel.hidden=true;btnF.classList.remove("on");btnP.classList.remove("on");lastKey="";return}
+if(pv.v==="funder"&&!N[pv.q].on)pv={v:"funders"};
+if(pv.v==="program"&&!vis(P[pv.p]))pv={v:"programs"};
+var isF=pv.v==="funders"||pv.v==="funder",h;
+if(pv.v==="funders"){var s=N.map(function(n,i){return i}).filter(function(i){return i>0&&N[i].on}).sort(function(a,b){return(N[b].progs.filter(vis).length-N[a].progs.filter(vis).length)||N[a].label.localeCompare(N[b].label)});h=phead(0,"Funders · "+s.length)+s.map(fRow).join("")}
+else if(pv.v==="programs"){var ps=visP().sort(function(a,b){return P[a].a.localeCompare(P[b].a)||P[b].y-P[a].y});h=phead(0,"Programs · "+ps.length)+ps.map(pRow).join("")}
+else if(pv.v==="funder"){var n=N[pv.q],pr=visP().filter(function(i){return P[i].f.indexOf(n.id)>=0});h=phead("lf","Back to funders list")+'<h3>'+esc(n.label)+'</h3><div class="meta mrow"><span>Endowment: '+(pv.q===0?"over $2B (DDF's own statement, undated)":(n.e?"$"+n.e+"B (Dec 2024)":"not found"))+'</span>'+(WEB[n.id]?'<a href="https://'+WEB[n.id]+'" target="_blank" rel="noopener">Website ↗</a>':'')+'</div><div class="cnt"><b>'+pr.length+'</b> '+(pr.length===1?"program":"programs")+(pv.q===0?"":" with DDF")+'</div>'+pr.map(pRow).join("")}
+else{var p=P[pv.p];h=phead("lp","Back to programs list")+'<h3>'+esc(p.n)+'</h3><div class="meta">'+dots([p.a])+' '+esc(p.a)+' · Launched '+p.y+' · '+fmtS(p)+'</div><div class="sec">Funders ('+p.f.length+')</div>'+p.f.map(function(f){return fRow(idx[f])}).join("")}
+panel.hidden=false;btnF.classList.toggle("on",isF);btnP.classList.toggle("on",!isF);
+var key=pv.v+(pv.q!==undefined?pv.q:"")+(pv.p!==undefined?pv.p:"");panel.innerHTML=h;panel.scrollTop=key===lastKey?keep:0;lastKey=key}
+function restore(){if(sel>=0)hi(sel);else if(selP)hiProg(selP);else hi(-1)}
+function hiProg(p){var set={};p.f.forEach(function(f){set[idx[f]]=1});N.forEach(function(n,i){n.g.style.opacity=set[i]?1:0.18});L.forEach(function(e){e.el.style.opacity=(set[e.a]&&set[e.b])?1:0.08});info.textContent=p.n+" ["+p.a+", "+p.y+"]: "+p.f.length+" funders, "+fmtS(p)}
+function openList(v){sel=-1;selP=null;hi(-1);pv={v:v};renderPanel()}
+function openFunder(i){pv={v:"funder",q:i};selP=null;sel=i;hi(i);renderPanel()}
+function openProgram(i){pv={v:"program",p:i};sel=-1;selP=P[i];hiProg(P[i]);renderPanel()}
+function pickFunder(q){if(pv)openFunder(q);else{selP=null;sel=q;hi(q)}}
+function closePanel(){pv=null;sel=-1;selP=null;hi(-1);renderPanel()}
+function clearSel(){if(sel<0&&!selP)return;sel=-1;selP=null;hi(-1);if(pv&&pv.v==="funder")pv={v:"funders"};if(pv&&pv.v==="program")pv={v:"programs"};renderPanel()}
+btnF.addEventListener("click",function(ev){ev.stopPropagation();if(pv&&(pv.v==="funders"||pv.v==="funder"))closePanel();else openList("funders")});
+btnP.addEventListener("click",function(ev){ev.stopPropagation();if(pv&&(pv.v==="programs"||pv.v==="program"))closePanel();else openList("programs")});
+panel.addEventListener("click",function(ev){ev.stopPropagation();var t=ev.target.closest("[data-a]");if(!t)return;var a=t.getAttribute("data-a"),i=+t.getAttribute("data-i");if(a==="x")closePanel();else if(a==="lf")openList("funders");else if(a==="lp")openList("programs");else if(a==="f")openFunder(i);else if(a==="p")openProgram(i)});
+var z=1,cx=340,cy=250,pan=null;
+function setView(){var w=680/z,h=500/z;svg.setAttribute("viewBox",(cx-w/2).toFixed(1)+" "+(cy-h/2).toFixed(1)+" "+w.toFixed(1)+" "+h.toFixed(1));document.getElementById("zv").textContent=Math.round(z*100)+"%"}
+function zoom(f){z=Math.max(0.4,Math.min(2.5,z*f));setView()}
+document.getElementById("zi").addEventListener("click",function(ev){ev.stopPropagation();zoom(1.25)});
+document.getElementById("zo").addEventListener("click",function(ev){ev.stopPropagation();zoom(0.8)});
+document.getElementById("zr").addEventListener("click",function(ev){ev.stopPropagation();z=1;cx=340;cy=250;setView()});
+svg.addEventListener("pointerdown",function(ev){if(drag>=0)return;pan={x:ev.clientX,y:ev.clientY,cx:cx,cy:cy};svg.setPointerCapture(ev.pointerId)});
+var by=document.getElementById("bigyr"),timer=null,pb=document.getElementById("play"),ys=document.getElementById("yr");
+function setYr(v){by.textContent=v;yr=v;ys.value=v;document.getElementById("yrout").textContent=v;apply()}
+function stopPlay(){by.hidden=true;if(timer){clearInterval(timer);timer=null}pb.textContent="▶ Play"}
+pb.addEventListener("click",function(){if(timer){stopPlay();return}
+by.hidden=false;setYr(1999);pb.textContent="❚❚ Pause";timer=setInterval(function(){setYr(yr+1);if(yr>=2026){clearInterval(timer);timer=setTimeout(stopPlay,1000)}},650)});
+ys.addEventListener("pointerdown",stopPlay);
+svg.addEventListener("pointermove",function(ev){var r=svg.getBoundingClientRect(),b=svg.viewBox.baseVal,s=Math.max(b.width/r.width,b.height/r.height);
+if(drag>=0){var ox=(r.width-b.width/s)/2,oy=(r.height-b.height/s)/2;N[drag].x=b.x+(ev.clientX-r.left-ox)*s;N[drag].y=b.y+(ev.clientY-r.top-oy)*s;alpha=Math.max(alpha,0.3)}
+else if(pan){cx=pan.cx-(ev.clientX-pan.x)*s;cy=pan.cy-(ev.clientY-pan.y)*s;setView()}});
+svg.addEventListener("pointerup",function(){drag=-1;pan=null});
+setView();rebuild();for(k=0;k<600;k++){step();alpha*=0.99}alpha=0.05;draw();
+</script>
+</body>
+</html>
